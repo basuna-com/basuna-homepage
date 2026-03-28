@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basuna Oy</title>
+  <link rel="icon" href="favicon.ico">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --teal: #2bbcc4;
+      --blue: #2567a4;
+      --text: #1a1a1a;
+      --text-muted: #6b7280;
+      --text-soft: #9ca3af;
+      --accent: var(--blue);
+      --gradient: linear-gradient(135deg, var(--teal), var(--blue));
+      --bg: #f8fafb;
+      --bg-mesh: radial-gradient(ellipse at 20% 0%, rgba(43, 188, 196, 0.08) 0%, transparent 60%),
+                 radial-gradient(ellipse at 80% 100%, rgba(37, 103, 164, 0.06) 0%, transparent 60%);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e5e5e5;
+        --text-muted: #9ca3af;
+        --text-soft: #6b7280;
+        --accent: var(--teal);
+        --bg: #0e1117;
+        --bg-mesh: radial-gradient(ellipse at 20% 0%, rgba(43, 188, 196, 0.06) 0%, transparent 60%),
+                   radial-gradient(ellipse at 80% 100%, rgba(37, 103, 164, 0.04) 0%, transparent 60%);
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: var(--bg);
+      background-image: var(--bg-mesh);
+      color: var(--text);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.15em;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand img {
+      height: 2.1em;
+      width: auto;
+      margin-bottom: 0.25em;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact {
+      font-size: 0.9rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: var(--gradient);
+      border: none;
+      border-radius: 2px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .products-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+    }
+
+    .product a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+
+    .product a:hover {
+      opacity: 0.7;
+    }
+
+    .product img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .product p {
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <img src="basuna-logo.png" alt="">
+      <h1>asuna</h1>
+    </div>
+    <p class="tagline">Practical software products, built with modern AI.</p>
+    <p class="contact"><a href="mailto:hello@basuna.com">hello@basuna.com</a></p>
+
+    <hr class="divider">
+    <p class="products-label">Our Products</p>
+
+    <div class="product">
+      <a href="https://applyinbox.com">
+        <img src="applyinbox-logo.png" alt="">
+        <span>ApplyInbox</span>
+      </a>
+      <p>Track job applications from your email automatically.</p>
+    </div>
+  </main>
+
+  <footer>&copy; 2026 Basuna Oy</footer>
+</body>
+</html>
