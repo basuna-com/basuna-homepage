@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Basuna – Software and apps</title>
-  <meta name="description" content="Basuna makes software and apps, including Rivi, a text-first browser for Android, and ColorFlipper, a Chrome extension for trying out colors on any web page.">
+  <meta name="description" content="Basuna makes software and apps, including Rivi, a text-first browser for Android, and ColorFlipper, a Chrome extension for comparing AI color schemes on your live app.">
+  <meta property="og:title" content="Basuna – Software and apps">
+  <meta property="og:description" content="Basuna makes software and apps, including Rivi, a text-first browser for Android, and ColorFlipper, a Chrome extension for comparing AI color schemes on your live app.">
+  <meta property="og:url" content="https://basuna.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Basuna">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://basuna.com/">
   <link rel="icon" href="/favicon.ico">
@@ -46,7 +51,7 @@
     a { color: var(--link); text-underline-offset: 0.2em; }
     a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
 
-    header { padding-top: 2rem; padding-bottom: 2rem; }
+    header { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 
     .brand {
       display: inline-flex;
@@ -61,7 +66,8 @@
 
     h1 {
       max-width: 17em;
-      padding-top: 3.5rem;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
       font-size: clamp(2rem, 6vw, 3.25rem);
       font-weight: 650;
       line-height: 1.15;
@@ -69,18 +75,11 @@
       text-wrap: balance;
     }
 
-    .intro {
-      padding: 1rem 0 4rem;
-      color: var(--muted);
-      font-size: 1.25rem;
-      line-height: 1.4;
-    }
-
     .app {
       display: flex;
       align-items: flex-start;
-      gap: 2.25rem;
-      padding: 2.75rem;
+      gap: 2rem;
+      padding: 1.75rem 2rem;
       border-radius: 20px;
       background: #00506e;
       color: #ffffff;
@@ -88,30 +87,27 @@
 
     .app svg {
       flex: none;
-      width: 104px;
-      height: 104px;
-      border-radius: 24px;
+      width: 80px;
+      height: 80px;
+      border-radius: 19px;
       background: #0a6a8d;
     }
 
-    .app .ending { margin-bottom: 0.5rem; color: #d3e6ee; font-size: 1.0625rem; font-style: italic; }
-    .app h2 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; }
-    .app .lead { margin-top: 0.25rem; font-size: 1.25rem; line-height: 1.4; }
-    .app .about { max-width: 34em; margin-top: 1rem; color: #d3e6ee; }
-    .app .status { margin-top: 1.25rem; font-weight: 600; }
+    .app .ending { margin-bottom: 0.6rem; font-size: 1.5rem; font-weight: 650; line-height: 1.25; letter-spacing: -0.015em; }
+    .app h2 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
+    .app .lead { font-size: 1.0625rem; line-height: 1.5; }
+    .app .about { max-width: 40em; margin-top: 0.5rem; color: #d3e6ee; }
+    .app .status { margin-top: 0.75rem; font-weight: 600; }
 
     .app.small {
-      margin-top: 1.5rem;
-      padding: 2rem 2.75rem;
+      margin-top: 1.25rem;
       border: 1px solid var(--line);
       background: none;
       color: var(--text);
     }
 
-    .app.small img { flex: none; display: block; width: 72px; height: 72px; margin: 0 16px; }
-    .app.small h2 { font-size: 1.5rem; }
-    .app.small .lead { font-size: 1.125rem; }
-    .app.small .ending, .app.small .about { color: var(--muted); }
+    .app.small img { flex: none; display: block; width: 64px; height: 64px; margin: 0 8px; }
+    .app.small .about { color: var(--muted); }
 
     .details {
       display: grid;
@@ -133,10 +129,9 @@
 
     @media (max-width: 38rem) {
       h1 { padding-top: 1.5rem; }
-      .intro { padding-bottom: 2.5rem; }
-      .app, .app.small { flex-direction: column; gap: 1.5rem; padding: 1.75rem; }
-      .app.small img { width: 64px; height: 64px; margin: 0; }
-      .app svg { width: 80px; height: 80px; border-radius: 19px; }
+      .app { flex-direction: column; gap: 1.25rem; padding: 1.5rem; }
+      .app.small img { margin: 0; }
+      .app svg { width: 64px; height: 64px; border-radius: 15px; }
       .details { gap: 2rem; padding: 3rem 0; }
     }
   </style>
@@ -148,7 +143,6 @@
 
   <main>
     <h1>Why can’t I just…?</h1>
-    <p class="intro">Every Basuna app starts with that question.</p>
 
     <section class="app" aria-labelledby="rivi">
       <!-- Rivi launcher icon, from the app's ic_launcher_foreground.xml -->
@@ -167,13 +161,13 @@
     </section>
 
     <section class="app small" aria-labelledby="colorflipper">
-      <img src="/colorflipper-icon.png" alt="" width="72" height="72">
+      <img src="/colorflipper-icon.png" alt="" width="64" height="64">
       <div>
         <p class="ending">…see it in another color?</p>
         <h2 id="colorflipper">ColorFlipper</h2>
-        <p class="lead">Compare color schemes on your live app.</p>
-        <p class="about">A free Chrome extension for trying out colors on any web page, then handing the winner to your AI assistant to apply in the code.</p>
-        <p class="status"><a href="https://colorflipper.com/">colorflipper.com</a></p>
+        <p class="lead">Compare AI color schemes on your live app.</p>
+        <p class="about">Ask your AI for a few color schemes, flip between them on your real page, and send the winner back to your code. A free Chrome extension.</p>
+        <p class="status"><a href="https://colorflipper.com/">Try ColorFlipper</a></p>
       </div>
     </section>
 
