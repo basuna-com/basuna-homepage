@@ -2,181 +2,163 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Basuna Oy</title>
-  <link rel="icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basuna – Software and apps from Helsinki</title>
+  <meta name="description" content="Basuna builds software and apps, including Rivi, a text-first browser for Android. Operated by Rosyvid Oy, Helsinki, Finland.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://basuna.com/">
+  <link rel="icon" href="/favicon.ico">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
     :root {
-      --teal: #2bbcc4;
-      --blue: #2567a4;
-      --text: #1a1a1a;
-      --text-muted: #6b7280;
-      --text-soft: #9ca3af;
-      --accent: var(--blue);
-      --gradient: linear-gradient(135deg, var(--teal), var(--blue));
-      --bg: #f8fafb;
-      --bg-mesh: radial-gradient(ellipse at 20% 0%, rgba(43, 188, 196, 0.08) 0%, transparent 60%),
-                 radial-gradient(ellipse at 80% 100%, rgba(37, 103, 164, 0.06) 0%, transparent 60%);
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --text: #10222e;
+      --muted: #52636e;
+      --line: #dbe3e8;
+      --link: #1a66ad;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --text: #e5e5e5;
-        --text-muted: #9ca3af;
-        --text-soft: #6b7280;
-        --accent: var(--teal);
-        --bg: #0e1117;
-        --bg-mesh: radial-gradient(ellipse at 20% 0%, rgba(43, 188, 196, 0.06) 0%, transparent 60%),
-                   radial-gradient(ellipse at 80% 100%, rgba(37, 103, 164, 0.04) 0%, transparent 60%);
+        --bg: #0d161c;
+        --text: #e8eef1;
+        --muted: #9fb0ba;
+        --line: #25343e;
+        --link: #4cc3dc;
       }
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
+      font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      background-image: var(--bg-mesh);
       color: var(--text);
     }
 
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      max-width: 480px;
-      text-align: center;
+    header, main, footer {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
     }
+
+    a { color: var(--link); text-underline-offset: 0.2em; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
+
+    header { padding-top: 2rem; padding-bottom: 2rem; }
 
     .brand {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 0.15em;
-      margin-bottom: 0.75rem;
-    }
-
-    .brand img {
-      height: 2.1em;
-      width: auto;
-      margin-bottom: 0.25em;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1;
-    }
-
-    .tagline {
-      font-size: 1.05rem;
-      line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .contact {
-      font-size: 0.9rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .contact a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .contact a:hover {
-      text-decoration: underline;
-    }
-
-    .divider {
-      width: 40px;
-      height: 3px;
-      background: var(--gradient);
-      border: none;
-      border-radius: 2px;
-      margin: 0 auto 1.5rem;
-    }
-
-    .products-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--text-soft);
-      margin-bottom: 1rem;
-    }
-
-    .product a {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 1.1rem;
-      font-weight: 600;
-      transition: opacity 0.15s;
+      gap: 0.7rem;
+      font-size: 1.375rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
     }
 
-    .product a:hover {
-      opacity: 0.7;
+    .brand img { display: block; width: 31px; height: 38px; }
+
+    h1 {
+      max-width: 17em;
+      padding: 3.5rem 0 4rem;
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      font-weight: 650;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
     }
 
-    .product img {
-      width: 24px;
-      height: 24px;
+    .app {
+      display: flex;
+      align-items: flex-start;
+      gap: 2.25rem;
+      padding: 2.75rem;
+      border-radius: 20px;
+      background: #00506e;
+      color: #ffffff;
     }
 
-    .product p {
-      margin-top: 0.35rem;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: var(--text-muted);
+    .app svg {
+      flex: none;
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      background: #0a6a8d;
     }
+
+    .app h2 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; }
+    .app .lead { margin-top: 0.25rem; font-size: 1.25rem; line-height: 1.4; }
+    .app .about { max-width: 34em; margin-top: 1rem; color: #d3e6ee; }
+    .app .status { margin-top: 1.25rem; font-weight: 600; }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 2.5rem;
+      padding: 4rem 0;
+    }
+
+    .details h2 { margin-bottom: 0.4rem; font-size: 1.0625rem; font-weight: 650; }
+    .details p { color: var(--muted); }
 
     footer {
-      margin-top: 3rem;
-      font-size: 0.8rem;
-      color: var(--text-soft);
+      padding-bottom: 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer p { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+    @media (max-width: 38rem) {
+      h1 { padding: 1.5rem 0 2.5rem; }
+      .app { flex-direction: column; gap: 1.5rem; padding: 1.75rem; }
+      .app svg { width: 80px; height: 80px; border-radius: 19px; }
+      .details { gap: 2rem; padding: 3rem 0; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand"><img src="/basuna-logo.png" alt="" width="31" height="38">Basuna</div>
+  </header>
+
   <main>
-    <div class="brand">
-      <img src="basuna-logo.png" alt="">
-      <h1>asuna</h1>
-    </div>
-    <p class="tagline">Practical software products, built with modern AI.</p>
-    <p class="contact"><a href="mailto:hello@basuna.com">hello@basuna.com</a></p>
+    <h1>We build practical software and apps.</h1>
 
-    <hr class="divider">
-    <p class="products-label">Our Products</p>
+    <section class="app" aria-labelledby="rivi">
+      <!-- Rivi launcher icon, from the app's ic_launcher_foreground.xml -->
+      <svg viewBox="18 18 72 72" fill="#fff" aria-hidden="true">
+        <path fill-rule="evenodd" d="M39.5,31H62L72,41V73.5a3.5,3.5 0,0 1,-3.5,3.5H39.5a3.5,3.5 0,0 1,-3.5,-3.5V34.5a3.5,3.5 0,0 1,3.5,-3.5zM43.3,41h16.4a2.3,2.3 0,0 1,2.3,2.3v0.0a2.3,2.3 0,0 1,-2.3,2.3h-16.4a2.3,2.3 0,0 1,-2.3,-2.3v-0.0a2.3,2.3 0,0 1,2.3,-2.3zM42.4,50.5h23.2a1.4,1.4 0,0 1,1.4,1.4v0.0a1.4,1.4 0,0 1,-1.4,1.4h-23.2a1.4,1.4 0,0 1,-1.4,-1.4v-0.0a1.4,1.4 0,0 1,1.4,-1.4zM42.4,56.5h23.2a1.4,1.4 0,0 1,1.4,1.4v0.0a1.4,1.4 0,0 1,-1.4,1.4h-23.2a1.4,1.4 0,0 1,-1.4,-1.4v-0.0a1.4,1.4 0,0 1,1.4,-1.4zM42.4,62.5h23.2a1.4,1.4 0,0 1,1.4,1.4v0.0a1.4,1.4 0,0 1,-1.4,1.4h-23.2a1.4,1.4 0,0 1,-1.4,-1.4v-0.0a1.4,1.4 0,0 1,1.4,-1.4zM42.4,68.5h13.2a1.4,1.4 0,0 1,1.4,1.4v0.0a1.4,1.4 0,0 1,-1.4,1.4h-13.2a1.4,1.4 0,0 1,-1.4,-1.4v-0.0a1.4,1.4 0,0 1,1.4,-1.4z"/>
+        <path fill-opacity=".6" d="M62,31V37.5a3.5,3.5 0,0 0,3.5,3.5H72z"/>
+      </svg>
+      <div>
+        <h2 id="rivi">Rivi</h2>
+        <p class="lead">The web, for people who like to read.</p>
+        <p class="about">A text-first browser for Android. Rivi shows web pages as clean, well-set text, with no JavaScript, no cookies and no trackers.</p>
+        <!-- When live: link to https://rivireader.com and add the Google Play badge -->
+        <p class="status">Coming soon to Google Play</p>
+      </div>
+    </section>
 
-    <div class="product">
-      <a href="https://applyinbox.com">
-        <img src="applyinbox-logo.png" alt="">
-        <span>ApplyInbox</span>
-      </a>
-      <p>Track job applications from your email automatically.</p>
+    <div class="details">
+      <section>
+        <h2>About</h2>
+        <p>Basuna is the software brand of Rosyvid Oy, a small company in Helsinki, Finland. We design, build and run our own apps.</p>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <p><a href="mailto:info@basuna.com">info@basuna.com</a></p>
+      </section>
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p>This site uses no cookies, analytics or trackers. Our hosting provider, Netlify, processes visitors’ IP addresses to deliver the site and keep it secure.</p>
+      </section>
     </div>
   </main>
 
-  <footer>&copy; 2026 Basuna Oy</footer>
+  <footer>
+    <p>Basuna is operated by Rosyvid Oy · Business ID 3534575-4 · Registered office Helsinki, Finland</p>
+  </footer>
 </body>
 </html>
